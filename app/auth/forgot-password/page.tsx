@@ -37,7 +37,7 @@ export default function ForgotPasswordPage() {
     <main className="auth-shell">
       <AuthGlow />
       <header className="auth-header">
-        <Link href="/" aria-label="Arayus home" style={{ textDecoration: "none" }}><BrandLogo /></Link>
+        <Link href="/" aria-label="Arayus home" style={{ textDecoration: "none" }}><BrandLogo size="lg" /></Link>
       </header>
 
       <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>

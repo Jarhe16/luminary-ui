@@ -45,7 +45,7 @@ export default function RegisterPage() {
     <main className="auth-shell">
       <AuthGlow />
       <header className="auth-header">
-        <Link href="/" style={{ textDecoration: "none" }}><BrandLogo /></Link>
+        <Link href="/" style={{ textDecoration: "none" }}><BrandLogo size="lg" /></Link>
       </header>
 
       <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "2rem" }}>

@@ -1,10 +1,11 @@
 // Arayus logo: gold "A" mark with a four-point star, plus the "Arayus" wordmark with "ray" in gold.
 // `mark` shows only the A mark (for tight spaces).
 
-type Props = { size?: 'sm' | 'md'; mark?: boolean };
+type Props = { size?: 'sm' | 'md' | 'lg'; mark?: boolean };
 
 export default function BrandLogo({ size = 'sm', mark = false }: Props) {
-  const s = size === 'md' ? { icon: 44, word: 38 } : { icon: 36, word: 30 };
+  // lg matches the homepage logo (40px mark, 36px wordmark)
+  const s = size === 'lg' ? { icon: 40, word: 36 } : size === 'md' ? { icon: 44, word: 38 } : { icon: 36, word: 30 };
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
       <svg width={s.icon} height={s.icon} viewBox="0 0 260 260" role="img" aria-label="Arayus">
