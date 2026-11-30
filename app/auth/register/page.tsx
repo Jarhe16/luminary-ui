@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
 import AuthGlow from "@/components/AuthGlow";
+import AuthTagline from "@/components/AuthTagline";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -47,7 +48,8 @@ export default function RegisterPage() {
         <Link href="/" style={{ textDecoration: "none" }}><BrandLogo /></Link>
       </header>
 
-      <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
+          <AuthTagline size="lg" />
         <div className="auth-card">
           <h1 className="auth-title">
             Create Account

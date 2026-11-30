@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
 import AuthGlow from "@/components/AuthGlow";
+import AuthTagline from "@/components/AuthTagline";
 
 function LoginForm() {
   const router = useRouter();
@@ -94,7 +95,8 @@ export default function LoginPage() {
         <Link href="/" style={{ textDecoration: "none" }}><BrandLogo /></Link>
       </header>
 
-      <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
+          <AuthTagline size="sm" />
         <div className="auth-card">
           <h1 className="auth-title">
             Sign In
