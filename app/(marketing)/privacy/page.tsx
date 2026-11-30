@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           },
           {
             title: '8. Your Rights',
-            body: `You have the right to:\n• Access the personal data we hold about you\n• Correct inaccurate data\n• Request deletion of your data\n• Export your audit history\n• Opt out of non-essential communications\n\nTo exercise these rights, contact us at hello@luminaryfinancial.co.`,
+            body: `You have the right to:\n• Access the personal data we hold about you\n• Correct inaccurate data\n• Request deletion of your data\n• Export your audit history\n• Opt out of non-essential communications\n\nTo exercise these rights, contact us at hello@arayus.com.`,
           },
           {
             title: '9. Cookies',
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
           },
           {
             title: '12. Contact',
-            body: `Privacy questions or requests may be directed to:\nhello@luminaryfinancial.co\nLuminary Financial LLC\n3379 Peachtree Road NE, Suite 655\nAtlanta, GA 30326`,
+            body: `Privacy questions or requests may be directed to:\nhello@arayus.com\nLuminary Financial LLC\n3379 Peachtree Road NE, Suite 655\nAtlanta, GA 30326`,
           },
         ].map(section => (
           <div key={section.title} style={{ marginBottom: '2.5rem' }}>

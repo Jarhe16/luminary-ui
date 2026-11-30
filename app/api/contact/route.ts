@@ -92,22 +92,22 @@ export async function POST(req: Request) {
   const ackText = [
     `Hi ${name},`,
     '',
-    'Thank you for contacting Luminary Financial. We received your message and will reply within one business day.',
+    'Thank you for contacting Arayus. We received your message and will reply within one business day.',
     ...(institutional
       ? ['', 'To help us prepare a useful response, feel free to reply with answers to any of these:', ...INSTITUTIONAL_QUESTIONS.map((q, i) => `${i + 1}. ${q}`)]
       : []),
     '',
-    'Luminary Financial',
+    'Arayus',
     COMPANY.email,
   ].join('\n');
   const ackHtml = `
     <p>Hi ${esc(name)},</p>
-    <p>Thank you for contacting Luminary Financial. We received your message and will reply within one business day.</p>
+    <p>Thank you for contacting Arayus. We received your message and will reply within one business day.</p>
     ${institutional
       ? `<p>To help us prepare a useful response, feel free to reply with answers to any of these:</p><ol>${INSTITUTIONAL_QUESTIONS.map(q => `<li>${esc(q)}</li>`).join('')}</ol>`
       : ''}
-    <p>Luminary Financial<br/>${esc(COMPANY.email)}</p>`;
-  await sendEmail(email, 'We received your message — Luminary Financial', ackHtml, ackText, { replyTo: ackReplyTo });
+    <p>Arayus<br/>${esc(COMPANY.email)}</p>`;
+  await sendEmail(email, 'We received your message — Arayus', ackHtml, ackText, { replyTo: ackReplyTo });
 
   return NextResponse.json({ ok: true });
 }

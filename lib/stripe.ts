@@ -30,7 +30,7 @@ export const ONE_TIME_PRICE_IDS = {
 // Safety switch: the live site must not take payments through a sandbox (test) key —
 // real cards would be declined and Stripe's public test cards would unlock plans for free.
 // Turns off by itself once production has a live key.
-export const SUPPORT_EMAIL = 'hello@luminaryfinancial.co';
+export const SUPPORT_EMAIL = 'hello@arayus.com';
 export const CHECKOUT_PAUSED = process.env.VERCEL_ENV === 'production' && !isLive;
 export const CHECKOUT_PAUSED_MESSAGE =
   `Online checkout opens shortly. Email us at ${SUPPORT_EMAIL} and we'll activate your plan today.`;
