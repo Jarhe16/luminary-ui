@@ -129,20 +129,20 @@ const FAQ = [
     a: 'Enterprise and Consultant 100 customers can buy additional audits from their dashboard ($50 each on Enterprise, $90 each on Consultant 100). Other plans can upgrade at any time, and anyone can buy a single report for $149.',
   },
   {
-    q: 'What types of documents can Luminary audit?',
-    a: 'Luminary audits fund prospectuses, ADV Part 2A disclosures, private placement memoranda (PPMs), offering memoranda, client fee agreements, and any other compliance document in PDF, DOCX, or TXT format.',
+    q: 'What types of documents can Arayus audit?',
+    a: 'Arayus audits fund prospectuses, ADV Part 2A disclosures, private placement memoranda (PPMs), offering memoranda, client fee agreements, and any other compliance document in PDF, DOCX, or TXT format.',
   },
   {
     q: 'How accurate is the AI auditing?',
-    a: 'Luminary flags violations with specific rule citations and clause references. Like any compliance tool, it should be used alongside — not as a replacement for — qualified legal counsel for final filings. It excels at first-pass review and ongoing monitoring.',
+    a: 'Arayus flags violations with specific rule citations and clause references. Like any compliance tool, it should be used alongside — not as a replacement for — qualified legal counsel for final filings. It excels at first-pass review and ongoing monitoring.',
   },
   {
-    q: 'Can banks and trust departments use Luminary?',
-    a: 'Yes. Banks with RIA subsidiaries, trust departments, and private banking divisions with SEC filing obligations can use Luminary. Contact us for institution and bank-specific pricing. Custom rule configuration is available on request, scoped and quoted separately.',
+    q: 'Can banks and trust departments use Arayus?',
+    a: 'Yes. Banks with RIA subsidiaries, trust departments, and private banking divisions with SEC filing obligations can use Arayus. Contact us for institution and bank-specific pricing. Custom rule configuration is available on request, scoped and quoted separately.',
   },
   {
     q: 'Is my document data secure?',
-    a: 'Uploaded documents are processed securely and are not kept after analysis — only the audit findings are saved to your audit history. Your data is never sold or used to train AI models, and is shared only with the service providers listed in our Privacy Policy that we need to run the platform. Luminary runs on SOC 2 Type 2-audited infrastructure (Vercel for hosting, Supabase for our database). Luminary has not yet completed its own SOC 2 audit; we\'ll share our security overview on request.',
+    a: 'Uploaded documents are processed securely and are not kept after analysis — only the audit findings are saved to your audit history. Your data is never sold or used to train AI models, and is shared only with the service providers listed in our Privacy Policy that we need to run the platform. Arayus runs on SOC 2 Type 2-audited infrastructure (Vercel for hosting, Supabase for our database). Luminary has not yet completed its own SOC 2 audit; we\'ll share our security overview on request.',
   },
   {
     q: 'Can I cancel at any time?',

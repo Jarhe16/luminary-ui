@@ -5,6 +5,8 @@ import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
+import AuthGlow from "@/components/AuthGlow";
+import AuthTagline from "@/components/AuthTagline";
 
 function LoginForm() {
   const router = useRouter();
@@ -87,14 +89,16 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <main style={{ minHeight: "100vh", background: "var(--background)", display: "flex", flexDirection: "column" }}>
-      <header style={{ borderBottom: "1px solid var(--border)", padding: "1rem 2rem", background: "var(--surface)" }}>
-        <Link href="/" style={{ textDecoration: "none" }}><BrandLogo /></Link>
+    <main className="auth-shell">
+      <AuthGlow />
+      <header className="auth-header">
+        <Link href="/" style={{ textDecoration: "none" }}><BrandLogo size="lg" /></Link>
       </header>
 
-      <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
-        <div style={{ width: "100%", maxWidth: "400px" }}>
-          <h1 style={{ fontSize: "1.4rem", fontWeight: 700, marginBottom: "0.25rem", color: "var(--foreground)" }}>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
+          <AuthTagline size="lg" />
+        <div className="auth-card">
+          <h1 className="auth-title">
             Sign In
           </h1>
           <p style={{ color: "var(--muted)", fontSize: "0.85rem", marginBottom: "1.75rem" }}>

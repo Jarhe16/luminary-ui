@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
         <p>We received a request to reset the password for your Luminary Financial account. Click the button below to choose a new one. This link expires in ${TOKEN_TTL_MINUTES} minutes and can only be used once.</p>
         <p style="margin:28px 0"><a href="${link}" style="background:#c9a84c;color:#0d0f1a;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:bold">Reset password</a></p>
         <p style="font-size:13px;color:#6b7280">If you didn't request this, you can ignore this email — your password won't change.</p>
-        <p style="font-size:12px;color:#9ca3af">Luminary Financial LLC · Atlanta, GA · hello@luminaryfinancial.co</p>
+        <p style="font-size:12px;color:#9ca3af">Arayus · Luminary Financial LLC · Atlanta, GA · hello@arayus.com</p>
       </div>`,
       `Hi ${firstName},\n\nReset your Luminary Financial password here (expires in ${TOKEN_TTL_MINUTES} minutes, single use):\n${link}\n\nIf you didn't request this, ignore this email.\n\nLuminary Financial LLC`,
     );

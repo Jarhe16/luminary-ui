@@ -4,6 +4,7 @@ import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
+import AuthGlow from "@/components/AuthGlow";
 
 function ResetForm() {
   const router = useRouter();
@@ -81,14 +82,15 @@ function ResetForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <main style={{ minHeight: "100vh", background: "var(--background)", display: "flex", flexDirection: "column" }}>
-      <header style={{ borderBottom: "1px solid var(--border)", padding: "1rem 2rem", background: "var(--surface)" }}>
-        <BrandLogo />
+    <main className="auth-shell">
+      <AuthGlow />
+      <header className="auth-header">
+        <Link href="/" aria-label="Arayus home" style={{ textDecoration: "none" }}><BrandLogo size="lg" /></Link>
       </header>
       <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
-        <div style={{ width: "100%", maxWidth: "400px" }}>
-          <h1 style={{ fontSize: "1.4rem", fontWeight: 700, marginBottom: "0.25rem", color: "var(--foreground)" }}>Choose a New Password</h1>
-          <p style={{ color: "var(--muted)", fontSize: "0.85rem", marginBottom: "1.75rem" }}>Enter a new password for your Luminary account.</p>
+        <div className="auth-card">
+          <h1 className="auth-title">Choose a New Password</h1>
+          <p style={{ color: "var(--muted)", fontSize: "0.85rem", marginBottom: "1.75rem" }}>Enter a new password for your Arayus account.</p>
           <Suspense fallback={<div style={{ color: "var(--muted)" }}>Loading...</div>}>
             <ResetForm />
           </Suspense>

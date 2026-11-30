@@ -15,14 +15,15 @@ const LINKS = [
   { href: '/contact', label: 'Contact' },
 ];
 
-const linkStyle = { fontSize: '0.85rem', color: 'var(--muted)', textDecoration: 'none', fontWeight: 500 } as const;
-const signInStyle = {
-  fontSize: '0.85rem', color: 'var(--muted)', textDecoration: 'none',
-  border: '1px solid var(--border)', borderRadius: '6px', padding: '6px 16px',
+// Matches the Arayus homepage menu: small uppercase links with wide letter spacing.
+const linkStyle = {
+  fontSize: '12px', fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase',
+  color: '#b9bfd0', textDecoration: 'none',
 } as const;
+const signInStyle = linkStyle;
 const getStartedStyle = {
-  fontSize: '0.85rem', fontWeight: 700, color: '#0d0f1a', textDecoration: 'none',
-  background: 'var(--accent)', borderRadius: '6px', padding: '6px 18px', whiteSpace: 'nowrap',
+  ...linkStyle, color: '#E6C873', border: '1px solid #c9a84c', borderRadius: '2px',
+  padding: '10px 18px', whiteSpace: 'nowrap',
 } as const;
 
 export default function MarketingNav() {
@@ -40,16 +41,16 @@ export default function MarketingNav() {
         height: '64px', padding: '0 2rem',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem',
       }}>
-        <Link href="/" className="mnav-logo" style={{ textDecoration: 'none' }} aria-label="Luminary Financial home">
-          <BrandLogo />
+        <Link href="/" className="mnav-logo" style={{ textDecoration: 'none' }} aria-label="Arayus home">
+          <BrandLogo size="lg" />
         </Link>
 
         {/* Wide screens */}
-        <div className="mnav-links" style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+        <div className="mnav-links" style={{ display: 'flex', alignItems: 'center', gap: '36px' }}>
           {LINKS.map(({ href, label }) => (
-            <Link key={href} href={href} style={linkStyle}>{label}</Link>
+            <Link key={href} href={href} className="mnav-link" style={linkStyle}>{label}</Link>
           ))}
-          <Link href="/auth/login" style={signInStyle}>Sign In</Link>
+          <Link href="/auth/login" className="mnav-link" style={signInStyle}>Sign In</Link>
           <Link href="/auth/register" style={getStartedStyle}>Get Started</Link>
         </div>
 
