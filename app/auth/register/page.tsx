@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
+import AuthGlow from "@/components/AuthGlow";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -40,14 +41,15 @@ export default function RegisterPage() {
   };
 
   return (
-    <main style={{ minHeight: "100vh", background: "var(--background)", display: "flex", flexDirection: "column" }}>
-      <header style={{ borderBottom: "1px solid var(--border)", padding: "1rem 2rem", background: "var(--surface)" }}>
+    <main className="auth-shell">
+      <AuthGlow />
+      <header className="auth-header">
         <Link href="/" style={{ textDecoration: "none" }}><BrandLogo /></Link>
       </header>
 
       <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
-        <div style={{ width: "100%", maxWidth: "400px" }}>
-          <h1 style={{ fontSize: "1.4rem", fontWeight: 700, marginBottom: "0.25rem", color: "var(--foreground)" }}>
+        <div className="auth-card">
+          <h1 className="auth-title">
             Create Account
           </h1>
           <p style={{ color: "var(--muted)", fontSize: "0.85rem", marginBottom: "1.75rem" }}>

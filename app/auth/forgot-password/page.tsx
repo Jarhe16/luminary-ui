@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
+import AuthGlow from "@/components/AuthGlow";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -33,14 +34,15 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <main style={{ minHeight: "100vh", background: "var(--background)", display: "flex", flexDirection: "column" }}>
-      <header style={{ borderBottom: "1px solid var(--border)", padding: "1rem 2rem", background: "var(--surface)" }}>
+    <main className="auth-shell">
+      <AuthGlow />
+      <header className="auth-header">
         <BrandLogo />
       </header>
 
       <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
-        <div style={{ width: "100%", maxWidth: "400px" }}>
-          <h1 style={{ fontSize: "1.4rem", fontWeight: 700, marginBottom: "0.25rem", color: "var(--foreground)" }}>Forgot Password</h1>
+        <div className="auth-card">
+          <h1 className="auth-title">Forgot Password</h1>
 
           {sent ? (
             <>
