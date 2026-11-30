@@ -8,7 +8,7 @@
   --border: #252a45;
   --accent: #c9a84c;
   --accent-dim: #a8873a;
-  --muted: #6b7280;
+  --muted: #a0a7ba;
   --high: #e74c3c;
   --med: #e67e22;
   --low: #27ae60;
@@ -241,6 +241,6 @@ body {
 .auth-tagline-line em { font-style: italic; color: #E6C873; }
 .auth-tagline-lg .auth-tagline-line { font-size: clamp(40px, 6vw, 64px); }
 .auth-tagline-sm .auth-tagline-line { font-size: clamp(32px, 4.5vw, 46px); }
-.auth-tagline-sub { margin: 0.9rem 0 0; font-size: 0.95rem; color: #c2c7d6; }
+.auth-tagline-sub { margin: 0.9rem 0 0; font-size: 0.95rem; color: #d6dae5; }
 
 .mnav-link:hover { color: #E6C873 !important; }
