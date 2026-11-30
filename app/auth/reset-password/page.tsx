@@ -85,7 +85,7 @@ export default function ResetPasswordPage() {
     <main className="auth-shell">
       <AuthGlow />
       <header className="auth-header">
-        <BrandLogo />
+        <Link href="/" aria-label="Arayus home" style={{ textDecoration: "none" }}><BrandLogo /></Link>
       </header>
       <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
         <div className="auth-card">
