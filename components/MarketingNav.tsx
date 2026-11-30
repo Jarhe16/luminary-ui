@@ -41,7 +41,7 @@ export default function MarketingNav() {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem',
       }}>
         <Link href="/" className="mnav-logo" style={{ textDecoration: 'none' }} aria-label="Arayus home">
-          <BrandLogo />
+          <BrandLogo size="lg" />
         </Link>
 
         {/* Wide screens */}

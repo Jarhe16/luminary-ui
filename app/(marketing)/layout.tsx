@@ -22,7 +22,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
           <div className="rgrid" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: '3rem', marginBottom: '3rem' }}>
             <div>
               <div style={{ marginBottom: '0.75rem' }}>
-                <BrandLogo size="md" />
+                <BrandLogo size="lg" />
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--muted)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '1rem' }}>
                 Bring risk to light.

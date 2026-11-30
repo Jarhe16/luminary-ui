@@ -96,7 +96,7 @@ export default function LoginPage() {
       </header>
 
       <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
-          <AuthTagline size="sm" />
+          <AuthTagline size="lg" />
         <div className="auth-card">
           <h1 className="auth-title">
             Sign In
