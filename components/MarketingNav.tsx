@@ -18,7 +18,7 @@ const LINKS = [
 // Matches the Arayus homepage menu: small uppercase links with wide letter spacing.
 const linkStyle = {
   fontSize: '12px', fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase',
-  color: '#b9bfd0', textDecoration: 'none',
+  color: '#cdd2df', textDecoration: 'none',
 } as const;
 const signInStyle = linkStyle;
 const getStartedStyle = {

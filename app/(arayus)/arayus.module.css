@@ -9,7 +9,7 @@
   flex-direction: column;
 }
 
-.page a { color: #b9bfd0; text-decoration: none; }
+.page a { color: #cdd2df; text-decoration: none; }
 .page a:hover { color: #E6C873; }
 
 .serif { font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif; }
@@ -101,7 +101,7 @@
 }
 .h1 em { font-style: italic; color: #E6C873; }
 
-.lede { margin: 0; font-size: 19px; line-height: 1.65; color: #c2c7d6; max-width: 620px; }
+.lede { margin: 0; font-size: 19px; line-height: 1.65; color: #d6dae5; max-width: 620px; }
 
 .ctaRow { display: flex; align-items: center; flex-wrap: wrap; gap: 28px; margin-top: 10px; }
 
@@ -160,7 +160,7 @@
 .card { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #c9a84c; padding-top: 24px; }
 .cardTag { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: #E6C873; }
 .cardTitle { font-weight: 600; font-size: 28px; color: #f1f2f6; line-height: 1.15; }
-.cardText { margin: 0; font-size: 16px; line-height: 1.6; color: #c2c7d6; }
+.cardText { margin: 0; font-size: 16px; line-height: 1.6; color: #d6dae5; }
 
 /* ---------- Closing CTA ---------- */
 .closing {
@@ -170,7 +170,7 @@
   background: radial-gradient(ellipse 900px 400px at 50% 0%, #1a2550 0%, #0b0d17 70%);
 }
 .closing .h2 { margin: 0 auto 16px; max-width: 760px; }
-.closing p { margin: 0 auto 32px; max-width: 560px; font-size: 17px; line-height: 1.65; color: #c2c7d6; }
+.closing p { margin: 0 auto 32px; max-width: 560px; font-size: 17px; line-height: 1.65; color: #d6dae5; }
 .closing .ctaRow { justify-content: center; }
 
 /* ---------- Footer ---------- */
@@ -183,10 +183,10 @@
   flex-wrap: wrap;
   gap: 12px 32px;
   font-size: 12px;
-  color: #8a90a6;
+  color: #a7adc0;
 }
 .footerLinks { display: flex; flex-wrap: wrap; gap: 24px; }
-.page .footer a { color: #8a90a6; }
+.page .footer a { color: #a7adc0; }
 .page .footer a:hover { color: #E6C873; }
 
 /* ---------- Smaller screens ---------- */
@@ -210,5 +210,5 @@
   .eyebrow { font-size: 11px; letter-spacing: 0.16em; }
   .lede { font-size: 17px; }
   .who, .closing { padding-left: 20px; padding-right: 20px; }
-  .footer { padding: 24px 20px; }
+  .footer { padding: 24px 20px; font-size: 13px; }
 }
