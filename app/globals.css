@@ -242,3 +242,5 @@ body {
 .auth-tagline-lg .auth-tagline-line { font-size: clamp(40px, 6vw, 64px); }
 .auth-tagline-sm .auth-tagline-line { font-size: clamp(32px, 4.5vw, 46px); }
 .auth-tagline-sub { margin: 0.9rem 0 0; font-size: 0.95rem; color: #c2c7d6; }
+
+.mnav-link:hover { color: #E6C873 !important; }
