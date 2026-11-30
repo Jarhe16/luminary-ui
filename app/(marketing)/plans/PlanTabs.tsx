@@ -48,7 +48,7 @@ export default function PlanTabs({ firmTiers, consultantTiers }: { firmTiers: Pl
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', alignItems: 'start' }}>
         {tiers.map(tier => (
-          <div key={tier.key} style={{
+          <div key={tier.key} className="lift" style={{
             background: 'var(--surface)',
             border: `2px solid ${tier.highlight ? tier.color : 'var(--border)'}`,
             borderRadius: '12px', padding: '2.25rem 2rem',

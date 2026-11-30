@@ -133,7 +133,7 @@ export default function ArayusHomePage() {
         </div>
         <div className={s.cards}>
           {AUDIENCES.map(a => (
-            <div key={a.tag} className={s.card}>
+            <div key={a.tag} className={`${s.card} lift`}>
               <div className={s.cardTag}>{a.tag}</div>
               <div className={`${s.serif} ${s.cardTitle}`}>{a.title}</div>
               <p className={s.cardText}>{a.text}</p>

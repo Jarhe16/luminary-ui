@@ -40,7 +40,7 @@ export default function MarketingNav() {
         height: '64px', padding: '0 2rem',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem',
       }}>
-        <Link href="/" className="mnav-logo" style={{ textDecoration: 'none' }} aria-label="Luminary Financial home">
+        <Link href="/" className="mnav-logo" style={{ textDecoration: 'none' }} aria-label="Arayus home">
           <BrandLogo />
         </Link>
 

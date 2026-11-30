@@ -4,7 +4,7 @@ const STEPS = [
   {
     step: '01',
     title: 'Upload Your Document',
-    desc: 'Drag and drop any fund prospectus, ADV Part 2A, PPM, offering memorandum, or disclosure document. Luminary accepts PDF, DOCX, and TXT formats up to any standard document size.',
+    desc: 'Drag and drop any fund prospectus, ADV Part 2A, PPM, offering memorandum, or disclosure document. Arayus accepts PDF, DOCX, and TXT formats up to any standard document size.',
   },
   {
     step: '02',
@@ -43,7 +43,7 @@ export default function HowItWorksPage() {
             From document upload to audit report in under 60 seconds.
           </h1>
           <p style={{ fontSize: '1.05rem', color: 'var(--muted)', lineHeight: 1.7 }}>
-            Luminary Financial uses a proprietary AI compliance engine to analyze your documents against a curated set of SEC and RIA rules — delivering precise, citation-backed findings your team can act on immediately.
+            Arayus uses a proprietary AI compliance engine to analyze your documents against a curated set of SEC and RIA rules — delivering precise, citation-backed findings your team can act on immediately.
           </p>
         </div>
       </section>
@@ -52,7 +52,7 @@ export default function HowItWorksPage() {
       <section style={{ padding: '6rem 2rem' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
           {STEPS.map((s, i) => (
-            <div key={s.step} style={{
+            <div key={s.step} className="lift" style={{
               display: 'grid', gridTemplateColumns: '80px 1fr', gap: '2rem',
               alignItems: 'flex-start', marginBottom: i < STEPS.length - 1 ? '4rem' : 0,
             }}>
@@ -89,7 +89,7 @@ export default function HowItWorksPage() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {RULES.map(r => (
-              <div key={r.id} style={{
+              <div key={r.id} className="lift" style={{
                 background: 'var(--surface-2)', border: '1px solid var(--border)',
                 borderLeft: '4px solid var(--accent)', borderRadius: '8px',
                 padding: '1.25rem 1.5rem', display: 'grid',

@@ -10,7 +10,7 @@ export default function TermsPage() {
         {[
           {
             title: '1. Acceptance of Terms',
-            body: `By accessing or using the Luminary Financial Compliance Intelligence Platform ("Platform"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the Platform. These Terms constitute a legally binding agreement between you and Luminary Financial LLC ("Company," "we," "us," or "our").`,
+            body: `By accessing or using the Arayus compliance review platform, operated by Luminary Financial LLC ("Platform"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the Platform. These Terms constitute a legally binding agreement between you and Luminary Financial LLC ("Company," "we," "us," or "our").`,
           },
           {
             title: '2. Description of Service',

@@ -1,14 +1,5 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
-
-// Arayus brand fonts, loaded only for the Arayus homepage preview.
-const cormorant = Cormorant_Garamond({
-  variable: '--font-cormorant',
-  subsets: ['latin'],
-  weight: ['500', '600'],
-  style: ['normal', 'italic'],
-});
-const inter = Inter({ variable: '--font-inter', subsets: ['latin'] });
+import ScrollReveal from '@/components/ScrollReveal';
 
 export const metadata: Metadata = {
   title: 'Arayus | AI compliance review for RIAs, banks & trust companies',
@@ -17,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function ArayusLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`${cormorant.variable} ${inter.variable}`}>{children}</div>;
+  return (
+    <>
+      {children}
+      <ScrollReveal />
+    </>
+  );
 }

@@ -15,7 +15,7 @@ export default function AboutPage() {
             Built by financial services professionals, for financial services professionals.
           </h1>
           <p style={{ fontSize: '1.05rem', color: 'var(--muted)', lineHeight: 1.7 }}>
-            Luminary Financial was founded on a simple premise: compliance review is too important to be slow, too expensive to be thorough, and too manual to be consistent. We built the platform we wished existed.
+            Arayus was built on a simple premise: compliance review is too important to be slow, too expensive to be thorough, and too manual to be consistent. We built the platform we wished existed.
           </p>
         </div>
       </section>
@@ -34,7 +34,7 @@ export default function AboutPage() {
               Large financial institutions employ armies of compliance professionals. Independent RIAs and smaller firms don&apos;t have that luxury — but they face the same regulatory obligations.
             </p>
             <p style={{ fontSize: '0.95rem', color: 'var(--muted)', lineHeight: 1.7 }}>
-              Luminary levels the playing field. Our AI compliance engine delivers the same depth of document review that large institutions get from dedicated teams — at a fraction of the cost, in a fraction of the time.
+              Arayus levels the playing field. Our AI compliance engine delivers the same depth of document review that large institutions get from dedicated teams — at a fraction of the cost, in a fraction of the time.
             </p>
           </div>
 
@@ -79,7 +79,7 @@ export default function AboutPage() {
               },
               {
                 title: 'Adviser-First Design',
-                desc: 'We built Luminary for compliance officers and advisers, not for IT departments. The product works the way compliance professionals think.',
+                desc: 'We built Arayus for compliance officers and advisers, not for IT departments. The product works the way compliance professionals think.',
               },
               {
                 title: 'Confidentiality as Default',
@@ -91,14 +91,14 @@ export default function AboutPage() {
               },
               {
                 title: 'Honest Limitations',
-                desc: 'AI is a powerful first-pass tool. We tell clients exactly what Luminary does and doesn\'t do. It works alongside counsel, not instead of it.',
+                desc: 'AI is a powerful first-pass tool. We tell clients exactly what Arayus does and doesn\'t do. It works alongside counsel, not instead of it.',
               },
               {
                 title: 'Built for Scale',
                 desc: 'Whether you run 5 audits a month or 500, the platform performs consistently. Institutional and bank clients get the same precision at any volume.',
               },
             ].map(v => (
-              <div key={v.title} style={{
+              <div key={v.title} className="lift" style={{
                 background: 'var(--surface-2)', border: '1px solid var(--border)',
                 borderRadius: '10px', padding: '1.75rem',
               }}>

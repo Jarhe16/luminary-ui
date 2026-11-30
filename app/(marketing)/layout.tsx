@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { COMPANY } from '@/lib/company';
 import MarketingNav from '@/components/MarketingNav';
 import BrandLogo from '@/components/BrandLogo';
+import ScrollReveal from '@/components/ScrollReveal';
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -24,7 +25,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
                 <BrandLogo size="md" />
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--muted)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '1rem' }}>
-                Compliance Intelligence Platform
+                Bring risk to light.
               </div>
               <p style={{ fontSize: '0.85rem', color: 'var(--muted)', lineHeight: 1.6, maxWidth: '280px' }}>
                 AI-powered compliance auditing for Registered Investment Advisers and financial institutions.
@@ -65,7 +66,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
 
           <div style={{ borderTop: '1px solid var(--border)', paddingTop: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
             <div style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>
-              © {new Date().getFullYear()} Luminary Financial LLC. All rights reserved.
+              © {new Date().getFullYear()} Luminary Financial LLC. Arayus is a product of Luminary Financial LLC. All rights reserved.
             </div>
             <div style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>
               {COMPANY.addressLine1}, {COMPANY.addressLine2}
@@ -73,6 +74,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
           </div>
         </div>
       </footer>
+      <ScrollReveal />
     </>
   );
 }
