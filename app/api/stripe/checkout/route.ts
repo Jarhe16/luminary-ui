@@ -10,7 +10,7 @@ import sql from '@/lib/db';
 //   { product: 'extra_audit', quantity: n }                → n audit credits (Enterprise / Consultant 100 only)
 // Shown next to the required checkbox on Stripe's checkout page
 const TERMS_MESSAGE =
-  'I agree to the [Terms of Service](https://www.luminaryfinancial.co/terms), including the refund policy: ' +
+  'I agree to the [Terms of Service](https://www.arayus.com/terms), including the refund policy: ' +
   'subscriptions can be refunded if cancelled within 14 days of the first payment; renewals, single reports ' +
   'and additional audits are non-refundable.';
 
