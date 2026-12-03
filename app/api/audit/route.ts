@@ -141,18 +141,21 @@ export async function POST(req: NextRequest) {
       '  "findings": [',
       '    {',
       '      "rule_id": "<RULE_ID>",',
+      '      "basis": "MISSING | CONFLICT | UNCLEAR | SATISFIED",',
       '      "clause_found": "<exact quoted text from the document>",',
       '      "variance": "<explanation of the finding and what to review>",',
       '      "severity": "HIGH | MED | LOW"',
       '    }',
       '  ]',
       '}',
+      'basis: MISSING = an element the rule lists is absent; CONFLICT = two statements in the document disagree; UNCLEAR = the text can reasonably be read two different ways by a client; SATISFIED = the element is present and adequate, or the difference is intentional or harmless. If you are tempted to write "appears present", "appears consistent", "appropriately", "not necessarily inconsistent" or "confirm this is adequate", the basis is SATISFIED.',
+      'Judge only against the elements each rule lists. Never ask for disclosures, examples, tables or figures the rule does not list.',
       'If there are no findings, return an empty findings array.',
     ].join('\n');
 
     const userPrompt =
       'Analyze the following document text against the active compliance rules. ' +
-      'Identify every finding under the rules that apply to this document type. Return only the JSON object described.\n\n' +
+      'Report only material findings under the rules that apply to this document type. Return only the JSON object described.\n\n' +
       documentText;
 
     // Call Claude via Anthropic SDK
@@ -180,8 +183,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Failed to parse audit response.' }, { status: 500 });
     }
 
-    // Save run to database
-    const findings = auditData.findings ?? [];
+    // Drop items the model itself classed as satisfied, then save the run
+    const findings = (auditData.findings ?? []).filter(
+      (f: { basis?: string }) => String(f.basis ?? '').toUpperCase() !== 'SATISFIED'
+    );
+    auditData.findings = findings;
     const high = findings.filter((f: any) => f.severity === 'HIGH').length;
     const med  = findings.filter((f: any) => f.severity === 'MED').length;
     const low  = findings.filter((f: any) => f.severity === 'LOW').length;
