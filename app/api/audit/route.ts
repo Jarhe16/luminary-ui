@@ -148,14 +148,14 @@ export async function POST(req: NextRequest) {
       '    }',
       '  ]',
       '}',
-      'basis: MISSING = an element the rule lists is absent; CONFLICT = two statements in the document disagree; UNCLEAR = the text can reasonably be read two different ways by a client; SATISFIED = the element is present and adequate, or the difference is intentional or harmless. If you are tempted to write "appears present", "appears consistent", "appropriately", "not necessarily inconsistent" or "confirm this is adequate", the basis is SATISFIED.',
+      'basis: MISSING = an element the rule lists is absent; CONFLICT = two statements in the document disagree; UNCLEAR = the text can reasonably be read two different ways by a client; SATISFIED = the element is present and adequate, or the difference is intentional or harmless. Two different fee types or products with different figures, or a range described as "approximately", are not a conflict: basis SATISFIED. If you are tempted to write "appears present", "appears consistent", "appropriately", "not necessarily inconsistent" or "confirm this is adequate", the basis is SATISFIED.',
       'Judge only against the elements each rule lists. Never ask for disclosures, examples, tables or figures the rule does not list.',
       'If there are no findings, return an empty findings array.',
     ].join('\n');
 
     const userPrompt =
       'Analyze the following document text against the active compliance rules. ' +
-      'Report only material findings under the rules that apply to this document type. Return only the JSON object described.\n\n' +
+      'Report every item that is MISSING, CONFLICT or UNCLEAR under the rules that apply to this document type. Return only the JSON object described.\n\n' +
       documentText;
 
     // Call Claude via Anthropic SDK
@@ -164,6 +164,7 @@ export async function POST(req: NextRequest) {
     const message = await client.messages.create({
       model: 'claude-opus-4-5',
       max_tokens: 4096,
+      temperature: 0,
       system: systemPrompt,
       messages: [{ role: 'user', content: userPrompt }],
     });
