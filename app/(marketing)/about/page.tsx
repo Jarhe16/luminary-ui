@@ -87,7 +87,7 @@ export default function AboutPage() {
               },
               {
                 title: 'Continuous Improvement',
-                desc: 'SEC regulations evolve. Our ruleset evolves with them. We continuously expand and refine the compliance rules powering every audit.',
+                desc: 'Regulations evolve, and so does our rule set. We keep expanding and refining the checks behind every audit.',
               },
               {
                 title: 'Honest Limitations',

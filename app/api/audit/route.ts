@@ -152,7 +152,7 @@ export async function POST(req: NextRequest) {
 
     const userPrompt =
       'Analyze the following document text against the active compliance rules. ' +
-      'Identify every rule violation. Return only the JSON object described.\n\n' +
+      'Identify every finding under the rules that apply to this document type. Return only the JSON object described.\n\n' +
       documentText;
 
     // Call Claude via Anthropic SDK
@@ -160,7 +160,7 @@ export async function POST(req: NextRequest) {
 
     const message = await client.messages.create({
       model: 'claude-opus-4-5',
-      max_tokens: 2048,
+      max_tokens: 4096,
       system: systemPrompt,
       messages: [{ role: 'user', content: userPrompt }],
     });
