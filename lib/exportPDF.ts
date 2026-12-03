@@ -175,7 +175,7 @@ export function generateAuditPDF(
     setTextColor(doc, COLORS.low);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.text('✓  No compliance violations detected.', margin + 8, y + 8);
+    doc.text('✓  No findings.', margin + 8, y + 8);
     setTextColor(doc, [39, 100, 60]);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);

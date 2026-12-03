@@ -142,12 +142,12 @@ export async function POST(req: NextRequest) {
       '    {',
       '      "rule_id": "<RULE_ID>",',
       '      "clause_found": "<exact quoted text from the document>",',
-      '      "variance": "<explanation of the violation>",',
+      '      "variance": "<explanation of the finding and what to review>",',
       '      "severity": "HIGH | MED | LOW"',
       '    }',
       '  ]',
       '}',
-      'If no violations are found, return an empty findings array.',
+      'If there are no findings, return an empty findings array.',
     ].join('\n');
 
     const userPrompt =

@@ -13,8 +13,8 @@ const STEPS = [
   },
   {
     step: '03',
-    title: 'Violations Are Flagged',
-    desc: 'Every violation is mapped to a specific Rule ID, the exact clause found in your document, a description of the variance, and a severity rating: HIGH, MED, or LOW. No vague summaries — precise, actionable findings your team can act on immediately.',
+    title: 'Findings Are Flagged',
+    desc: 'Every finding is mapped to a specific Rule ID, the exact clause found in your document, a description of the variance, and a severity rating: HIGH, MED, or LOW. No vague summaries — precise, actionable findings your team can act on immediately.',
   },
   {
     step: '04',
@@ -29,6 +29,8 @@ const RULES = [
   { id: 'ADV-05-FEES', title: 'Fees and Compensation (ADV Item 5)', desc: 'Checks the fee schedule against the narrative, billing method and timing, other costs, and refunds of prepaid fees.' },
   { id: 'ADV-10 / 11 / 12 / 14', title: 'Conflicts, Code of Ethics, Brokerage and Referrals', desc: 'Flags affiliations, third-party benefits, soft dollars and referral arrangements mentioned without the corresponding disclosure.' },
   { id: 'ADV-15 / 18', title: 'Custody and Financial Information', desc: 'Checks the custodian-statement language for fee deduction, and the audited balance sheet requirement for large prepaid fees.' },
+  { id: 'WRAP-04 / 06 / 09', title: 'Wrap Fee Program Brochures', desc: 'Checks the wrap fee and the cost-versus-separate-services disclosure, portfolio manager selection and affiliated-manager conflicts.' },
+  { id: 'SUPP-01-PERS', title: 'Brochure Supplements (Part 2B)', desc: 'Checks each supervised person for background, disciplinary history, other activities, extra compensation and supervisor contact.' },
   { id: 'CRS-01 / 02', title: 'Form CRS Structure', desc: 'Checks the required sections, conversation starters, disciplinary history answer and Investor.gov/CRS reference.' },
   { id: 'MKT-01 / 02 / 03', title: 'Marketing Rule', desc: 'Flags testimonials without required disclosures, gross-only or inconsistent performance, and unbalanced claims.' },
   { id: 'RIA-01 / 02 / 03', title: 'Fund Policy Limits', desc: 'Configurable concentration and leverage limits, plus fee table vs. narrative checks for prospectuses and offering documents.' },
