@@ -47,7 +47,7 @@ export default function HowItWorksPage() {
             How It Works
           </div>
           <h1 style={{ fontSize: '2.75rem', fontWeight: 800, lineHeight: 1.15, marginBottom: '1.25rem' }}>
-            From document upload to audit report in under 60 seconds.
+            From document upload to audit report in about a minute.
           </h1>
           <p style={{ fontSize: '1.05rem', color: 'var(--muted)', lineHeight: 1.7 }}>
             Arayus uses a proprietary AI compliance engine to give your documents a first-pass review against a defined rule set — delivering precise, citation-backed findings your team can review and act on.
