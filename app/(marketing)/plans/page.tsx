@@ -11,7 +11,7 @@ const TIERS = [
     features: [
       '10 document audits per month',
       'PDF, DOCX, and TXT support',
-      'Rule-mapped violation findings',
+      'Rule-mapped findings',
       'HIGH / MED / LOW severity ratings',
       'PDF export',
       'Full audit history',
@@ -134,7 +134,7 @@ const FAQ = [
   },
   {
     q: 'How accurate is the AI auditing?',
-    a: 'Arayus flags violations with specific rule citations and clause references. Like any compliance tool, it should be used alongside — not as a replacement for — qualified legal counsel for final filings. It excels at first-pass review and ongoing monitoring.',
+    a: 'Arayus flags findings with specific rule citations and clause references. Like any compliance tool, it should be used alongside — not as a replacement for — qualified legal counsel for final filings. It excels at first-pass review and ongoing monitoring.',
   },
   {
     q: 'Can banks and trust departments use Arayus?',

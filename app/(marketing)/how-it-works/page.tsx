@@ -9,12 +9,12 @@ const STEPS = [
   {
     step: '02',
     title: 'AI Reads Every Clause',
-    desc: 'Our AI engine reads the full document text and cross-references every clause against a comprehensive ruleset of active SEC regulations and RIA compliance mandates — including concentration limits, leverage ratios, fee disclosure requirements, and fiduciary alignment rules.',
+    desc: 'Our AI engine reads the full document text and checks every clause against a rule set built around Form ADV Part 2A, Form CRS, the SEC Marketing Rule and fund disclosures — including fee disclosure, assets under management, conflicts, custody, performance presentation, and consistency between sections.',
   },
   {
     step: '03',
-    title: 'Violations Are Flagged',
-    desc: 'Every violation is mapped to a specific Rule ID, the exact clause found in your document, a description of the variance, and a severity rating: HIGH, MED, or LOW. No vague summaries — precise, actionable findings your team can act on immediately.',
+    title: 'Findings Are Flagged',
+    desc: 'Every finding is mapped to a specific Rule ID, the exact clause found in your document, a description of the variance, and a severity rating: HIGH, MED, or LOW. No vague summaries — precise, actionable findings your team can act on immediately.',
   },
   {
     step: '04',
@@ -24,9 +24,16 @@ const STEPS = [
 ];
 
 const RULES = [
-  { id: 'RIA-01-CONC', title: 'Concentration Limits', desc: 'No single underlying asset exposure may exceed 10% of total portfolio NAV unless explicitly authorized.' },
-  { id: 'RIA-02-LEV', title: 'Leverage Ratios', desc: 'Total portfolio leverage ratios must not cross 2:1 relative to net equity assets.' },
-  { id: 'RIA-03-FEES', title: 'Fee Disclosure Alignment', desc: 'Fee structures must match baseline Advisory Services Agreement templates. Performance fees lacking high-water mark provisions are flagged.' },
+  { id: 'GEN-01-CONS', title: 'Internal Consistency', desc: 'Flags fees, assets, percentages, limits and dates that are stated differently in two places in the same document.' },
+  { id: 'ADV-04-AUM', title: 'Assets Under Management (ADV Item 4)', desc: 'Checks for the discretionary and non-discretionary amounts and an as-of date within 90 days of the brochure date.' },
+  { id: 'ADV-05-FEES', title: 'Fees and Compensation (ADV Item 5)', desc: 'Checks the fee schedule against the narrative, billing method and timing, other costs, and refunds of prepaid fees.' },
+  { id: 'ADV-10 / 11 / 12 / 14', title: 'Conflicts, Code of Ethics, Brokerage and Referrals', desc: 'Flags affiliations, third-party benefits, soft dollars and referral arrangements mentioned without the corresponding disclosure.' },
+  { id: 'ADV-15 / 18', title: 'Custody and Financial Information', desc: 'Checks the custodian-statement language for fee deduction, and the audited balance sheet requirement for large prepaid fees.' },
+  { id: 'WRAP-04 / 06 / 09', title: 'Wrap Fee Program Brochures', desc: 'Checks the wrap fee and the cost-versus-separate-services disclosure, portfolio manager selection and affiliated-manager conflicts.' },
+  { id: 'SUPP-01-PERS', title: 'Brochure Supplements (Part 2B)', desc: 'Checks each supervised person for background, disciplinary history, other activities, extra compensation and supervisor contact.' },
+  { id: 'CRS-01 / 02', title: 'Form CRS Structure', desc: 'Checks the required sections, conversation starters, disciplinary history answer and Investor.gov/CRS reference.' },
+  { id: 'MKT-01 / 02 / 03', title: 'Marketing Rule', desc: 'Flags testimonials without required disclosures, gross-only or inconsistent performance, and unbalanced claims.' },
+  { id: 'RIA-01 / 02 / 03', title: 'Fund Policy Limits', desc: 'Configurable concentration and leverage limits, plus fee table vs. narrative checks for prospectuses and offering documents.' },
 ];
 
 export default function HowItWorksPage() {
@@ -43,7 +50,7 @@ export default function HowItWorksPage() {
             From document upload to audit report in under 60 seconds.
           </h1>
           <p style={{ fontSize: '1.05rem', color: 'var(--muted)', lineHeight: 1.7 }}>
-            Arayus uses a proprietary AI compliance engine to analyze your documents against a curated set of SEC and RIA rules — delivering precise, citation-backed findings your team can act on immediately.
+            Arayus uses a proprietary AI compliance engine to give your documents a first-pass review against a defined rule set — delivering precise, citation-backed findings your team can review and act on.
           </p>
         </div>
       </section>
@@ -83,7 +90,7 @@ export default function HowItWorksPage() {
               What we audit against.
             </h2>
             <p style={{ fontSize: '0.95rem', color: 'var(--muted)', lineHeight: 1.6, maxWidth: '560px' }}>
-              Our compliance ruleset is continuously maintained and expanded. Every rule is mapped to specific SEC regulations and RIA obligations under the Investment Advisers Act.
+              Our rule set covers the documents compliance teams review most: Form ADV Part 2A, Form CRS, adviser marketing and fund documents. Findings are a first pass for your team&apos;s review, not legal advice.
             </p>
           </div>
 
@@ -93,7 +100,7 @@ export default function HowItWorksPage() {
                 background: 'var(--surface-2)', border: '1px solid var(--border)',
                 borderLeft: '4px solid var(--accent)', borderRadius: '8px',
                 padding: '1.25rem 1.5rem', display: 'grid',
-                gridTemplateColumns: '120px 1fr', gap: '1.5rem', alignItems: 'center',
+                gridTemplateColumns: '170px 1fr', gap: '1.5rem', alignItems: 'center',
               }}>
                 <div style={{
                   fontFamily: 'monospace', fontSize: '0.78rem', fontWeight: 700,

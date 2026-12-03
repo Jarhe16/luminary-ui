@@ -263,7 +263,7 @@ export default function Home() {
             <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "10px", padding: "1.75rem", marginBottom: "2rem" }}>
               <h2 style={{ margin: "0 0 0.25rem", fontSize: "1rem", fontWeight: 600 }}>Document Upload</h2>
               <p style={{ margin: "0 0 1.25rem", fontSize: "0.8rem", color: "var(--muted)" }}>
-                Accepts .txt, .pdf, and .docx — fund prospectuses, disclosure documents, or offering memoranda.
+                Accepts .txt, .pdf, and .docx — Form ADV brochures, Form CRS, marketing materials, fund prospectuses, or offering documents.
               </p>
               <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
                 <label style={{ display: "inline-block", padding: "8px 16px", background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: "6px", cursor: "pointer", fontSize: "0.85rem", color: "var(--foreground)" }}>
@@ -409,7 +409,7 @@ export default function Home() {
                   <div>
                     <h2 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 700 }}>{result.status}</h2>
                     <p style={{ margin: "2px 0 0", fontSize: "0.8rem", color: "var(--muted)" }}>
-                      {totalFindings === 0 ? "No violations detected." : `${totalFindings} violation${totalFindings !== 1 ? "s" : ""} found${highCount > 0 ? ` — ${highCount} high severity` : ""}.`}
+                      {totalFindings === 0 ? "No findings." : `${totalFindings} finding${totalFindings !== 1 ? "s" : ""}${highCount > 0 ? ` — ${highCount} high severity` : ""}.`}
                     </p>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
@@ -425,7 +425,7 @@ export default function Home() {
                 {totalFindings > 0 && <SummaryBar findings={result.findings} />}
                 {totalFindings === 0 && (
                   <div style={{ background: "#0e2d1a", border: "1px solid #27ae60", borderRadius: "8px", padding: "1.25rem 1.5rem", color: "#27ae60", fontWeight: 600 }}>
-                    ✓ No compliance violations detected.
+                    ✓ No findings.
                   </div>
                 )}
                 {result.findings.map((f, i) => <FindingCard key={i} finding={f} index={i} />)}
@@ -487,7 +487,7 @@ export default function Home() {
                       </button>
                     </div>
                     {JSON.parse(run.findings_json).length === 0 ? (
-                      <p style={{ color: "#27ae60", fontSize: "0.875rem", marginTop: "1rem" }}>✓ No violations found.</p>
+                      <p style={{ color: "#27ae60", fontSize: "0.875rem", marginTop: "1rem" }}>✓ No findings.</p>
                     ) : (
                       <div style={{ marginTop: "1rem" }}>
                         {JSON.parse(run.findings_json).map((f: Finding, i: number) => (
