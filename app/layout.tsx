@@ -12,7 +12,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Arayus | AI compliance review for RIAs, banks & trust companies",
-  description: "Bring risk to light. A clause-level first pass on ADV brochures, fund prospectuses and offering documents in about a minute.",
+  description: "Bring risk to light. A clause-level first pass on ADV brochures, fund prospectuses and offering documents in under 60 seconds.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

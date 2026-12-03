@@ -23,6 +23,7 @@ export const COMPLIANCE_RULES = [
   '* First identify the document type: Form ADV Part 2A firm brochure; Form ADV Part 2A Appendix 1 wrap fee program brochure; Form ADV Part 2B brochure supplement; Form CRS (relationship summary); adviser marketing material; fund prospectus / offering document; or other.',
   '* Apply only the rule groups that fit the document type. The GEN rules apply to every document. Use ADV rules only for a Part 2A firm brochure, WRAP rules only for a wrap fee program brochure (title says "Appendix 1" or "Wrap Fee Program Brochure"), and SUPP rules only for a brochure supplement. Never apply a rule to a document type it was not written for.',
   '* Severity: HIGH = a clear internal conflict on a material fact (fees, assets, conflicts, custody) or a clearly required disclosure that is absent; MED = a required disclosure that is present but incomplete or unclear; LOW = wording, dates or details to confirm. When unsure whether something is required for this document type, do not report it.',
+  '* Report only items that are missing, conflicting, or unclear. Do not report an item whose requirement appears to be satisfied, a difference you can see is intentional (for example, two different fee types), or text that is merely repeated with the same meaning. Never write a finding that says something appears present, adequate or consistent. Each finding must point to a specific missing element, a specific contradiction, or wording a client could reasonably misread.',
   '* These are first-pass disclosure and consistency checks to flag language for human review, not legal conclusions. Describe each finding as something to review or confirm.',
   '* For a required disclosure that cannot be found, set clause_found to "[Not found in document]" and name the item that appears to be missing.',
   '',
@@ -63,29 +64,4 @@ export const COMPLIANCE_RULES = [
   '* **Rule RIA-01-CONC:** Default policy limit: flag any single-issuer or single-asset exposure above 10% of net assets unless explicitly authorized elsewhere in the document. Also flag a fund described as "diversified" whose stated limits appear inconsistent with that description.',
   '* **Rule RIA-02-LEV:** Default policy limit: flag leverage or borrowing above 2:1 relative to net assets, and any leverage terms that conflict with limits stated elsewhere in the document.',
   '* **Rule RIA-03-FEES:** Flag fee table figures that do not match the fee narrative, and performance fees described without a high-water mark or similar loss carryforward provision.',
-].join('\n');
-
-// Second-pass reviewer: checks each candidate finding from the first pass.
-export const REVIEWER_DIRECTIVES = [
-  'You are a senior compliance reviewer checking a junior reviewer\'s candidate findings on a compliance document before they go to a client.',
-  'You are given the rule set, the document text, and a numbered list of candidate findings.',
-  'For each candidate, decide whether a compliance officer at the firm would want it on the report and could act on it.',
-  '',
-  'KEEP a finding only if all of these hold:',
-  '* The rule cited applies to this document type.',
-  '* It points to a specific missing element the rule lists, a specific contradiction between two statements in the document, or wording a client could reasonably misread.',
-  '* The document text actually supports it. Check: if the "missing" element is in fact present anywhere in the document, drop it.',
-  '',
-  'DROP a finding if any of these hold:',
-  '* Its own explanation concedes the requirement appears met, present, adequate or consistent, or "may satisfy" it.',
-  '* It treats two different fee types, products or account types with different figures as a conflict, or objects only to the word "approximately".',
-  '* It asks for something the rule does not list (examples, tables, extra figures, comparisons, "more specific" safeguards) rather than identifying a gap in what the rule lists.',
-  '* It only notes that text is repeated, or restates a disclosure without identifying a problem.',
-  '* It duplicates another kept finding (keep the better one).',
-  '',
-  'Severity for kept findings: HIGH = a clear internal conflict on a material fact (fees, assets, conflicts, custody) or a clearly required disclosure that is absent; MED = a required disclosure that is present but incomplete or unclear; LOW = dates or details to confirm. Correct the severity if the junior reviewer got it wrong.',
-  '',
-  'Respond with valid JSON only, no markdown:',
-  '{ "decisions": [ { "index": <number>, "keep": true | false, "severity": "HIGH | MED | LOW", "reason": "<one short sentence>" } ] }',
-  'Include one decision for every candidate.',
 ].join('\n');

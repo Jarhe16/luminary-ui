@@ -2,10 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import sql from '@/lib/db';
 import { getMonthlyLimit, getNextTier, getExtraAuditPrice, TIER_LABELS, TIER_PRICES, TRIAL_DAYS, SINGLE_REPORT_PRICE } from '@/lib/tiers';
-import { SYSTEM_DIRECTIVES, COMPLIANCE_RULES, REVIEWER_DIRECTIVES } from '@/lib/icm';
-
-// Two model passes (find, then review) can take over a minute on long documents.
-export const maxDuration = 300;
+import { SYSTEM_DIRECTIVES, COMPLIANCE_RULES } from '@/lib/icm';
 import Anthropic from '@anthropic-ai/sdk';
 
 // Polyfill DOMMatrix for pdf-parse/pdfjs-dist in serverless Node.js
@@ -158,7 +155,7 @@ export async function POST(req: NextRequest) {
 
     const userPrompt =
       'Analyze the following document text against the active compliance rules. ' +
-      'Be thorough: report every item that may be MISSING, CONFLICT or UNCLEAR under the rules that apply to this document type. A senior reviewer will verify each finding afterwards, so do not hold back a real candidate. Return only the JSON object described.\n\n' +
+      'Report every item that is MISSING, CONFLICT or UNCLEAR under the rules that apply to this document type. Return only the JSON object described.\n\n' +
       documentText;
 
     // Call Claude via Anthropic SDK
@@ -187,52 +184,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Failed to parse audit response.' }, { status: 500 });
     }
 
-    // Drop items the model itself classed as satisfied
-    type Finding = { rule_id?: string; basis?: string; clause_found?: string; variance?: string; severity?: string };
-    const candidates: Finding[] = (auditData.findings ?? []).filter(
-      (f: Finding) => String(f.basis ?? '').toUpperCase() !== 'SATISFIED'
+    // Drop items the model itself classed as satisfied, then save the run
+    const findings = (auditData.findings ?? []).filter(
+      (f: { basis?: string }) => String(f.basis ?? '').toUpperCase() !== 'SATISFIED'
     );
-
-    // Second pass: a reviewer checks each candidate against the document and the rules.
-    // If the review call fails, fall back to the first-pass candidates rather than failing the audit.
-    let findings: Finding[] = candidates;
-    if (candidates.length > 0) {
-      try {
-        const numbered = candidates.map((f, i) => ({ index: i, ...f }));
-        const review = await client.messages.create({
-          model: 'claude-opus-4-5',
-          max_tokens: 4096,
-          temperature: 0,
-          system: [REVIEWER_DIRECTIVES, '', COMPLIANCE_RULES].join('\n'),
-          messages: [{
-            role: 'user',
-            content:
-              'CANDIDATE FINDINGS:\n' + JSON.stringify(numbered, null, 2) +
-              '\n\nDOCUMENT TEXT:\n' + documentText,
-          }],
-        });
-        let reviewRaw = (review.content[0] as { type: string; text?: string }).text?.trim() ?? '';
-        if (reviewRaw.startsWith(fence)) {
-          reviewRaw = reviewRaw.replace(/^\x60{3}[a-z]*\n?/, '').replace(/\x60{3}$/, '').trim();
-        }
-        const decisions: { index: number; keep: boolean; severity?: string }[] = JSON.parse(reviewRaw).decisions ?? [];
-        const byIndex = new Map(decisions.map(d => [d.index, d]));
-        findings = candidates
-          .map((f, i): Finding | null => {
-            const d = byIndex.get(i);
-            if (!d || !d.keep) return null;
-            const sev = String(d.severity ?? f.severity ?? '').toUpperCase();
-            return { ...f, severity: ['HIGH', 'MED', 'LOW'].includes(sev) ? sev : f.severity };
-          })
-          .filter((f): f is Finding => f !== null);
-      } catch (err) {
-        console.error('Audit review pass failed; using first-pass findings', err);
-      }
-    }
-
-    // Order HIGH, MED, LOW and save the run
-    const rank: Record<string, number> = { HIGH: 0, MED: 1, LOW: 2 };
-    findings.sort((a, b) => (rank[a.severity ?? ''] ?? 3) - (rank[b.severity ?? ''] ?? 3));
     auditData.findings = findings;
     const high = findings.filter((f: any) => f.severity === 'HIGH').length;
     const med  = findings.filter((f: any) => f.severity === 'MED').length;
