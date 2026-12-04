@@ -184,9 +184,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Failed to parse audit response.' }, { status: 500 });
     }
 
-    // Drop items the model itself classed as satisfied, then save the run
+    // Drop items the model itself classed as satisfied, and items whose own
+    // explanation concedes there is no problem (filler), then save the run
+    const CONCEDES = /no actual (conflict|inconsistency|issue)|no (conflict|inconsistency|issue) (was |is )?found|appears (to be )?(compliant|adequate|sufficient)|(may|appears to|which may) satisf(y|ies) the requirement|requirement (appears to be|is) (met|satisfied)/i;
     const findings = (auditData.findings ?? []).filter(
-      (f: { basis?: string }) => String(f.basis ?? '').toUpperCase() !== 'SATISFIED'
+      (f: { basis?: string; variance?: string }) =>
+        String(f.basis ?? '').toUpperCase() !== 'SATISFIED' && !CONCEDES.test(String(f.variance ?? ''))
     );
     auditData.findings = findings;
     const high = findings.filter((f: any) => f.severity === 'HIGH').length;
