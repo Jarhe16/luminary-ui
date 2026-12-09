@@ -4,6 +4,7 @@ import sql from '@/lib/db';
 import { getMonthlyLimit, getNextTier, getExtraAuditPrice, TIER_LABELS, TIER_PRICES, TRIAL_DAYS, SINGLE_REPORT_PRICE } from '@/lib/tiers';
 import { SYSTEM_DIRECTIVES, COMPLIANCE_RULES } from '@/lib/icm';
 import { majorityFindings, type Finding } from '@/lib/consensus';
+import { detectDocType } from '@/lib/docType';
 
 // Three model runs (one, then two in parallel) can take a few minutes on long documents.
 export const maxDuration = 300;
@@ -193,7 +194,14 @@ export async function POST(req: NextRequest) {
       'If there are no findings, return an empty findings array.',
     ].join('\n');
 
+    // Document type is decided in code from the title page, so near-identical
+    // documents are always checked against the same rule groups.
+    const docType = detectDocType(documentText);
     const userPrompt =
+      'DOCUMENT TYPE (set by Arayus from the title page; do not re-classify): ' + docType.label + '. ' +
+      'Apply only these rule groups: ' + docType.ruleGroups.join(', ') + '. Do not apply any other rule group' +
+      (docType.ruleGroups.includes('SUPP') ? '; apply SUPP rules only to brochure supplements actually contained in the document' : '') +
+      '.\n\n' +
       'Analyze the following document text against the active compliance rules. ' +
       'Report every item that is MISSING, CONFLICT or UNCLEAR under the rules that apply to this document type. Return only the JSON object described.\n\n' +
       documentText;
