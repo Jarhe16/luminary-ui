@@ -116,7 +116,7 @@ export default function ArayusHomePage() {
             Bring risk <em>to light.</em>
           </h1>
           <p className={s.lede}>
-            A clause-level first pass on ADV brochures, fund prospectuses and offering documents in under 60 seconds.
+            A clause-level first pass on ADV brochures, fund prospectuses and offering documents in minutes.
             Every finding shows the rule, the exact language and a severity rating, so your review time goes to judgment.
           </p>
           <div className={s.ctaRow}>

@@ -3,6 +3,11 @@ import { auth } from '@/lib/auth';
 import sql from '@/lib/db';
 import { getMonthlyLimit, getNextTier, getExtraAuditPrice, TIER_LABELS, TIER_PRICES, TRIAL_DAYS, SINGLE_REPORT_PRICE } from '@/lib/tiers';
 import { SYSTEM_DIRECTIVES, COMPLIANCE_RULES } from '@/lib/icm';
+import { majorityFindings, type Finding } from '@/lib/consensus';
+import { detectDocType } from '@/lib/docType';
+
+// Three model runs (one, then two in parallel) can take a few minutes on long documents.
+export const maxDuration = 300;
 import Anthropic from '@anthropic-ai/sdk';
 
 // Polyfill DOMMatrix for pdf-parse/pdfjs-dist in serverless Node.js
@@ -189,45 +194,64 @@ export async function POST(req: NextRequest) {
       'If there are no findings, return an empty findings array.',
     ].join('\n');
 
+    // Document type is decided in code from the title page, so near-identical
+    // documents are always checked against the same rule groups.
+    const docType = detectDocType(documentText);
     const userPrompt =
+      'DOCUMENT TYPE (set by Arayus from the title page; do not re-classify): ' + docType.label + '. ' +
+      'Apply only these rule groups: ' + docType.ruleGroups.join(', ') + '. Do not apply any other rule group' +
+      (docType.ruleGroups.includes('SUPP') ? '; apply SUPP rules only to brochure supplements actually contained in the document' : '') +
+      '.\n\n' +
       'Analyze the following document text against the active compliance rules. ' +
       'Report every item that is MISSING, CONFLICT or UNCLEAR under the rules that apply to this document type. Return only the JSON object described.\n\n' +
       documentText;
 
-    // Call Claude via Anthropic SDK
+    // Call Claude three times and keep only the findings at least two runs agree on.
+    // Run 1 writes the document to the prompt cache; runs 2 and 3 then read it from
+    // the cache in parallel, so the wait is about two calls, not three.
     const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-    const message = await client.messages.create({
-      model: 'claude-opus-4-5',
-      max_tokens: 4096,
-      temperature: 0,
-      system: systemPrompt,
-      messages: [{ role: 'user', content: userPrompt }],
-    });
+    // Drops items the model itself classed as satisfied, and items whose own
+    // explanation concedes there is no problem (filler)
+    const CONCEDES = /no actual (conflict|inconsistency|issue)|no (conflict|inconsistency|issue) (was |is )?found|appears (to be )?(compliant|adequate|sufficient)|(may|appears to|which may) satisf(y|ies) the requirement|requirement (appears to be|is) (met|satisfied)/i;
 
-    let rawResponse = (message.content[0] as any).text.trim();
+    const runAudit = async (): Promise<Finding[]> => {
+      const message = await client.messages.create({
+        model: 'claude-opus-4-5',
+        max_tokens: 4096,
+        temperature: 0.5,
+        system: systemPrompt,
+        messages: [{
+          role: 'user',
+          content: [{ type: 'text', text: userPrompt, cache_control: { type: 'ephemeral' } }],
+        }],
+      });
+      let raw = ((message.content[0] as { text?: string }).text ?? '').trim();
+      const fence = '\x60\x60\x60';
+      if (raw.startsWith(fence)) {
+        raw = raw.replace(/^\x60{3}[a-z]*\n?/, '').replace(/\x60{3}$/, '').trim();
+      }
+      const parsed = JSON.parse(raw);
+      return (Array.isArray(parsed?.findings) ? parsed.findings : []).filter(
+        (f: Finding) =>
+          String(f.basis ?? '').toUpperCase() !== 'SATISFIED' && !CONCEDES.test(String(f.variance ?? ''))
+      );
+    };
 
-    // Strip markdown fences if present
-    const fence = '\x60\x60\x60';
-    if (rawResponse.startsWith(fence)) {
-      rawResponse = rawResponse.replace(/^\x60{3}[a-z]*\n?/, '').replace(/\x60{3}$/, '').trim();
-    }
+    const first = await runAudit().catch((err) => { console.error('Audit run 1 failed', err); return null; });
+    const rest = await Promise.all([
+      runAudit().catch((err) => { console.error('Audit run 2 failed', err); return null; }),
+      runAudit().catch((err) => { console.error('Audit run 3 failed', err); return null; }),
+    ]);
+    const runs = [first, ...rest].filter((r): r is Finding[] => r !== null);
 
-    let auditData: any;
-    try {
-      auditData = JSON.parse(rawResponse);
-    } catch {
+    if (runs.length === 0) {
       return NextResponse.json({ success: false, error: 'Failed to parse audit response.' }, { status: 500 });
     }
 
-    // Drop items the model itself classed as satisfied, and items whose own
-    // explanation concedes there is no problem (filler), then save the run
-    const CONCEDES = /no actual (conflict|inconsistency|issue)|no (conflict|inconsistency|issue) (was |is )?found|appears (to be )?(compliant|adequate|sufficient)|(may|appears to|which may) satisf(y|ies) the requirement|requirement (appears to be|is) (met|satisfied)/i;
-    const findings = (auditData.findings ?? []).filter(
-      (f: { basis?: string; variance?: string }) =>
-        String(f.basis ?? '').toUpperCase() !== 'SATISFIED' && !CONCEDES.test(String(f.variance ?? ''))
-    );
-    auditData.findings = findings;
+    // With one usable run there is nothing to vote on; otherwise require two runs to agree.
+    const findings: Finding[] = runs.length === 1 ? runs[0] : majorityFindings(runs, 2);
+    const auditData: { status: string; findings: Finding[] } = { status: 'Audit Complete', findings };
     const high = findings.filter((f: any) => f.severity === 'HIGH').length;
     const med  = findings.filter((f: any) => f.severity === 'MED').length;
     const low  = findings.filter((f: any) => f.severity === 'LOW').length;
