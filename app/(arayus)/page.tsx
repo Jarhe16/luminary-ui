@@ -128,8 +128,7 @@ export default function ArayusHomePage() {
 
       <section aria-labelledby="who" className={s.who}>
         <div>
-          <div className={s.sectionLabel}>WHO IT&apos;S FOR</div>
-          <h2 id="who" className={`${s.serif} ${s.h2}`}>Built for the people who sign off.</h2>
+          <h2 id="who" className={`${s.serif} ${s.h2}`}>For those whose signature means compliance.</h2>
         </div>
         <div className={s.cards}>
           {AUDIENCES.map(a => (
