@@ -158,7 +158,7 @@
 /* Audience heading: centered, larger, gold phrase */
 .whoHead { text-align: center; }
 .whoTitle { font-size: clamp(40px, 5.5vw, 60px); }
-.gold { color: #E6C873; }
+.gold { color: #E6C873; font-style: italic; }
 /* Audience cards: keep the gentle lift on hover, no outline or shadow */
 .card.noRing:hover { box-shadow: none; }
 
