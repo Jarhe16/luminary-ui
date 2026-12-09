@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { extractTextInBrowser, DIRECT_UPLOAD_LIMIT_BYTES } from "@/lib/extractTextClient";
 import { useSession, signOut } from "next-auth/react";
 import { generateAuditPDF } from "@/lib/exportPDF";
 import BrandLogo from "@/components/BrandLogo";
@@ -167,9 +168,33 @@ export default function Home() {
     setLoading(true); setError(null); setResult(null); setRawLog(null); setLimitError(null);
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      const response = await fetch("/api/audit", { method: "POST", body: formData });
+      let response: Response;
+      if (file.size > DIRECT_UPLOAD_LIMIT_BYTES) {
+        // Large file: read its text here and send only the text
+        let text: string;
+        try {
+          text = await extractTextInBrowser(file);
+        } catch {
+          setError("We could not read this file. Please check that it is a text-based .pdf, .docx or .txt file.");
+          return;
+        }
+        response = await fetch("/api/audit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ filename: file.name, fileSizeKb: Math.round(file.size / 1024 * 10) / 10, text }),
+        });
+      } else {
+        const formData = new FormData();
+        formData.append("file", file);
+        response = await fetch("/api/audit", { method: "POST", body: formData });
+      }
+
+      if (!(response.headers.get("content-type") ?? "").includes("application/json")) {
+        setError(response.status === 413
+          ? "This file is too large to upload. Please try a smaller file or split the document."
+          : `The audit could not be completed (error ${response.status}). Please try again in a moment.`);
+        return;
+      }
       const data = await response.json();
 
       if (data.limitReached) {

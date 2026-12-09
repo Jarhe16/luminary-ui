@@ -117,16 +117,52 @@ export async function POST(req: NextRequest) {
   // If a credit was reserved and the audit does not complete, give it back.
   let succeeded = false;
   try {
-    const formData = await req.formData();
-    const file = formData.get('file') as File | null;
+    // Two ways in: small files are uploaded whole (multipart); large files have
+    // their text read in the browser and sent as JSON, since Vercel rejects
+    // request bodies over about 4.5 MB.
+    let fileName: string;
+    let fileSizeKb: number;
+    let documentText: string;
 
-    if (!file) {
-      return NextResponse.json({ success: false, error: 'No file uploaded.' }, { status: 400 });
+    if ((req.headers.get('content-type') ?? '').includes('application/json')) {
+      const body = await req.json();
+      fileName = String(body?.filename ?? '').slice(0, 255);
+      fileSizeKb = Math.max(0, Number(body?.fileSizeKb) || 0);
+      documentText = typeof body?.text === 'string' ? body.text : '';
+      if (!fileName) {
+        return NextResponse.json({ success: false, error: 'No file uploaded.' }, { status: 400 });
+      }
+    } else {
+      const formData = await req.formData();
+      const file = formData.get('file') as File | null;
+
+      if (!file) {
+        return NextResponse.json({ success: false, error: 'No file uploaded.' }, { status: 400 });
+      }
+
+      // Extract text from uploaded file
+      const buffer = Buffer.from(await file.arrayBuffer());
+      fileName = file.name;
+      fileSizeKb = Math.round(file.size / 1024 * 10) / 10;
+      documentText = await extractText(buffer, file.name);
     }
 
-    // Extract text from uploaded file
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const documentText = await extractText(buffer, file.name);
+    if (documentText.trim().length < 200) {
+      return NextResponse.json({
+        success: false,
+        error: 'We could not read enough text in this file to audit it. If it is a scanned PDF (an image of pages), please upload a text-based version. This attempt was not counted.',
+      }, { status: 400 });
+    }
+
+    // Keep the document within what the model can read in one pass
+    // (about 150,000 tokens of text, roughly 300+ pages).
+    const MAX_CHARS = 600_000;
+    if (documentText.length > MAX_CHARS) {
+      return NextResponse.json({
+        success: false,
+        error: 'This document is too long to audit in one pass. Please split it into smaller parts (for example, the brochure and the brochure supplements separately) and audit each. This attempt was not counted.',
+      }, { status: 400 });
+    }
 
     // Assemble ICM prompt
     const systemPrompt = [
@@ -201,8 +237,8 @@ export async function POST(req: NextRequest) {
         (user_id, filename, file_size_kb, finding_count, high_count, med_count, low_count, findings_json)
       VALUES (
         ${userId},
-        ${file.name},
-        ${Math.round(file.size / 1024 * 10) / 10},
+        ${fileName},
+        ${fileSizeKb},
         ${findings.length},
         ${high}, ${med}, ${low},
         ${JSON.stringify(findings)}
