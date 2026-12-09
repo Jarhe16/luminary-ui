@@ -89,5 +89,24 @@ export function majorityFindings(runs: Finding[][], minVotes: number): Finding[]
   }
 
   kept.sort((a, b) => (RANK[a.severity ?? ''] ?? 3) - (RANK[b.severity ?? ''] ?? 3));
-  return kept;
+  return dedupe(kept);
+}
+
+/**
+ * The same issue is sometimes filed under two rules in one report (for example
+ * an AUM date mismatch under both GEN-01 and ADV-04). Two findings are the same
+ * issue when they quote largely the same passage AND explain it in similar terms;
+ * findings that quote the same passage for different problems are kept apart.
+ * Input is sorted by severity, so the more severe copy is the one kept.
+ */
+export function isDuplicate(a: Finding, b: Finding): boolean {
+  if (NOT_FOUND.test(a.clause_found ?? '') || NOT_FOUND.test(b.clause_found ?? '')) return false;
+  return jaccard(words(a.clause_found), words(b.clause_found)) >= 0.6 &&
+    jaccard(words(a.variance), words(b.variance)) >= 0.25;
+}
+
+function dedupe(findings: Finding[]): Finding[] {
+  const out: Finding[] = [];
+  for (const f of findings) if (!out.some(k => isDuplicate(k, f))) out.push(f);
+  return out;
 }
