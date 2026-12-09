@@ -127,13 +127,13 @@ export default function ArayusHomePage() {
       </div>
 
       <section aria-labelledby="who" className={s.who}>
-        <div>
-          <div className={s.sectionLabel}>WHO IT&apos;S FOR</div>
-          <h2 id="who" className={`${s.serif} ${s.h2}`}>Built for the people who sign off.</h2>
+        <div className={s.whoHead}>
+          <div className={s.sectionLabel}>BUILT FOR</div>
+          <h2 id="who" className={`${s.serif} ${s.h2} ${s.whoTitle}`}>When <em className={s.gold}>your signature means compliance.</em></h2>
         </div>
         <div className={s.cards}>
           {AUDIENCES.map(a => (
-            <div key={a.tag} className={`${s.card} lift`}>
+            <div key={a.tag} className={`${s.card} lift ${s.noRing}`}>
               <div className={s.cardTag}>{a.tag}</div>
               <div className={`${s.serif} ${s.cardTitle}`}>{a.title}</div>
               <p className={s.cardText}>{a.text}</p>
