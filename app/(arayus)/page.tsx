@@ -128,6 +128,7 @@ export default function ArayusHomePage() {
 
       <section aria-labelledby="who" className={s.who}>
         <div className={s.whoHead}>
+          <div className={s.sectionLabel}>BUILT FOR</div>
           <h2 id="who" className={`${s.serif} ${s.h2} ${s.whoTitle}`}>When <em className={s.gold}>your signature means compliance.</em></h2>
         </div>
         <div className={s.cards}>
