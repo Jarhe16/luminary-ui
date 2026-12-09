@@ -160,7 +160,7 @@
 .whoTitle { font-size: clamp(40px, 5.5vw, 60px); }
 .gold { color: #E6C873; }
 /* Audience cards: keep the gentle lift on hover, no outline or shadow */
-.noRing:hover { box-shadow: none; }
+.card.noRing:hover { box-shadow: none; }
 
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
 
